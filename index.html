@@ -59,6 +59,10 @@ footer{color:var(--dim);font-size:.72rem;text-align:center;padding:2rem 1rem 3re
   <h2>Days</h2>
   <div class="days" id="days"></div>
 
+  <h2>Extras</h2>
+  <p class="sub" style="margin-bottom:.5rem">Standalone practice sessions outside the schedule. Use any day; repeat as often as useful.</p>
+  <div class="days" id="extras"></div>
+
   <h2>Put it on the iPad</h2>
   <div class="card">
     <ol>
@@ -129,9 +133,15 @@ document.getElementById('days').innerHTML=DAYS.map(d=>{
     <div class="dt">${d.title}</div><div class="dd">${d.desc}</div>
     <div class="st">${s.xp?('⭐ '+s.t+' stars · '+s.xp+' XP'):'not started'}</div></a>`;
 }).join('');
+const EXTRAS=[
+ {file:'extra_negatives.html',key:'mathcamp_extra_negatives_v1',title:'Negative Numbers',desc:'adding &amp; subtracting · the number line · stories and chains'}
+];
+document.getElementById('extras').innerHTML=EXTRAS.map(d=>{const s=stars(d.key);
+  return `<a class="day" href="${d.file}"><div class="dn">Extra</div><div class="dt">${d.title}</div><div class="dd">${d.desc}</div>
+    <div class="st">${s.xp?('⭐ '+s.t+' stars · '+s.xp+' XP'):'not started'}</div></a>`}).join('');
 function wipe(){
   if(!confirm("Erase progress, stars and error books for every day?"))return;
-  DAYS.filter(d=>d.key).forEach(d=>localStorage.removeItem(d.key));
+  DAYS.filter(d=>d.key).concat(EXTRAS).forEach(d=>localStorage.removeItem(d.key));
   location.reload();
 }
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0)
